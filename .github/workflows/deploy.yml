@@ -47,7 +47,11 @@ jobs:
           az containerapp update \
             --name $CONTAINER_APP_NAME \
             --resource-group $RESOURCE_GROUP \
-            --image $ACR_NAME.azurecr.io/$IMAGE_NAME:${{ inputs.image_tag }}
+            --image $ACR_NAME.azurecr.io/$IMAGE_NAME:${{ inputs.image_tag }} \
+            --set-env-vars OPENAI_API_KEY=${{ secrets.OPENAI_API_KEY }} \
+                           LANGSMITH_API_KEY=${{ secrets.LANGSMITH_API_KEY }} \
+                           LANGSMITH_PROJECT=${{ secrets.LANGSMITH_PROJECT }} \
+                           LANGSMITH_TRACING=true
 
 # Usage:
 # 1) Build & push image to ACR (separate step/workflow)
